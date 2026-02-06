@@ -1,0 +1,33 @@
+server:
+  port: 8060
+
+eureka:
+  client: #specifies to SpringBoot that this is to connect with our Service Registry(Eureka Server) as a client
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: employee-service
+          uri: lb://employee-service
+          predicates:
+            - Path=/employees/**
+        - id: department-service
+          uri: lb://department-service  
+          predicates:
+            - Path=/departments/**
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/auth/**
+
+jwt:
+  secret: ${JWT_SECRET:your-256-bit-secret-key-here-min-32-chars}
+

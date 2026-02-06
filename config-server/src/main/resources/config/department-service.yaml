@@ -1,0 +1,13 @@
+server:
+    port: 8081
+
+eureka:
+    client: #specifies to SpringBoot that this is to connect with our Service Registry(Eureka Server) as a client
+        serviceUrl:
+            defaultZone: http://localhost:8761/eureka/
+
+management:
+    tracing:
+        sampling:
+            probability: 1.0
+#Add Database config and connection here to connect with PostgreSQL.
